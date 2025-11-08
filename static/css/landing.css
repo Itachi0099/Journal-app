@@ -1,0 +1,165 @@
+/* Landing Page Styles */
+.landing-page {
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(139, 92, 246, 0.1));
+}
+
+.landing-container {
+    padding: 4rem 0;
+}
+
+.min-vh-75 {
+    min-height: 75vh;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+    padding: 2rem;
+}
+
+.feature-card {
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(12px);
+    padding: 1.5rem;
+    border-radius: 16px;
+    border: 1px solid rgba(229, 231, 235, 0.5);
+    transition: all 0.3s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--card-shadow-hover);
+}
+
+.feature-icon {
+    font-size: 2rem;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 1rem;
+}
+
+/* Emoji Picker Styles */
+.emoji-picker-wrapper {
+    position: relative;
+}
+
+.emoji-trigger {
+    position: absolute;
+    right: 10px;
+    top: 10px;
+    background: none;
+    border: none;
+    font-size: 1.25rem;
+    color: var(--muted-text);
+    cursor: pointer;
+    padding: 0.25rem;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+    z-index: 2;
+}
+
+.emoji-trigger:hover {
+    color: var(--primary-color);
+    background: rgba(99, 102, 241, 0.1);
+}
+
+.emoji-mart {
+    position: absolute !important;
+    right: 0;
+    top: 100%;
+    z-index: 1000;
+    border-radius: 12px !important;
+    border: 1px solid var(--card-border) !important;
+    box-shadow: var(--card-shadow) !important;
+}
+
+[data-theme="dark"] .feature-card {
+    background: var(--card-bg);
+    border-color: var(--card-border);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .features-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .landing-container {
+        padding: 2rem 0;
+    }
+    
+    .emoji-mart {
+        right: -70px;
+    }
+}
+
+/* Ensure landing page text/icons use theme text color and remain readable in dark mode */
+.landing-page .display-4,
+.landing-page h1,
+.landing-page p,
+.landing-page .lead,
+.landing-page .brand-text,
+.landing-page .brand-text-sm,
+.landing-page .feature-card h3,
+.landing-page .feature-card p,
+.landing-page .feature-icon,
+.landing-page .navbar-glass .navbar-brand,
+.landing-page .footer-content,
+.landing-page .social-link {
+    color: var(--text) !important;
+}
+
+/* Gentle text shadow in dark mode to lift light text off richer backgrounds */
+[data-theme="dark"] .landing-page .display-4,
+[data-theme="dark"] .landing-page h1,
+[data-theme="dark"] .landing-page .lead,
+[data-theme="dark"] .landing-page p {
+    text-shadow: 0 6px 18px rgba(0,0,0,0.55);
+}
+
+/* Subtle entrance animations */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.landing-container .display-4,
+.landing-container .lead,
+.landing-container .d-flex .btn {
+    opacity: 0;
+    will-change: transform, opacity;
+}
+
+.landing-container .display-4 {
+    animation: fadeInUp 620ms cubic-bezier(.2,.9,.2,1) forwards;
+    animation-delay: 0.08s;
+}
+
+.landing-container .lead {
+    animation: fadeInUp 620ms cubic-bezier(.2,.9,.2,1) forwards;
+    animation-delay: 0.18s;
+}
+
+.landing-container .d-flex .btn {
+    animation: fadeInUp 620ms cubic-bezier(.2,.9,.2,1) forwards;
+    animation-delay: 0.30s;
+}
+
+/* Feature cards entrance with small stagger */
+.feature-card {
+    opacity: 0;
+    transform: translateY(6px);
+    animation: fadeInUp 520ms cubic-bezier(.2,.9,.2,1) forwards;
+}
+.features-grid .feature-card:nth-child(1) { animation-delay: 0.36s; }
+.features-grid .feature-card:nth-child(2) { animation-delay: 0.46s; }
+.features-grid .feature-card:nth-child(3) { animation-delay: 0.56s; }
+.features-grid .feature-card:nth-child(4) { animation-delay: 0.66s; }
+
+/* Slightly highlight CTA on hover to emphasize affordance */
+.landing-container .d-flex .btn:hover {
+    transform: translateY(-3px);
+}

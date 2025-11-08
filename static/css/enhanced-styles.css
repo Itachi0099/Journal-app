@@ -1,0 +1,183 @@
+/* Enhanced Colors and Animations */
+
+:root {
+    /* Light Mode Colors */
+    --primary-color: #4f46e5;
+    --secondary-color: #7c3aed;
+    --accent-color: #f43f5e;
+    --success-color: #059669;
+    --warning-color: #d97706;
+    --danger-color: #dc2626;
+    
+    /* Light Mode Text */
+    --text-primary: #1e293b;
+    --text-secondary: #475569;
+    --text-muted: #64748b;
+    --text-accent: #4f46e5;
+    
+    /* Light Mode Backgrounds */
+    --bg-primary: #f8fafc;
+    --bg-secondary: #f1f5f9;
+    --bg-accent: #eef2ff;
+    --card-bg: rgba(255, 255, 255, 0.9);
+    --navbar-bg: rgba(255, 255, 255, 0.85);
+    
+    /* Effects */
+    --card-border: rgba(229, 231, 235, 0.5);
+    --card-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --card-shadow-hover: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    --gradient-primary: linear-gradient(135deg, #4f46e5, #7c3aed);
+    --gradient-accent: linear-gradient(135deg, #f43f5e, #e11d48);
+}
+
+[data-theme="dark"] {
+    /* Dark Mode Colors */
+    --primary-color: #818cf8;
+    --secondary-color: #a78bfa;
+    --accent-color: #fb7185;
+    --success-color: #34d399;
+    --warning-color: #fbbf24;
+    --danger-color: #f87171;
+    
+    /* Dark Mode Text */
+    --text-primary: #f1f5f9;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
+    --text-accent: #818cf8;
+    
+    /* Dark Mode Backgrounds */
+    --bg-primary: #0f172a;
+    --bg-secondary: #1e293b;
+    --bg-accent: #1e1b4b;
+    --card-bg: rgba(30, 41, 59, 0.9);
+    --navbar-bg: rgba(15, 23, 42, 0.85);
+    
+    /* Dark Mode Effects */
+    --card-border: rgba(51, 65, 85, 0.5);
+    --card-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2), 0 2px 4px -1px rgba(0, 0, 0, 0.1);
+    --card-shadow-hover: 0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 10px 10px -5px rgba(0, 0, 0, 0.2);
+    --gradient-primary: linear-gradient(135deg, #818cf8, #a78bfa);
+    --gradient-accent: linear-gradient(135deg, #fb7185, #f43f5e);
+}
+
+/* Enhanced Text Styles */
+.card-title {
+    color: var(--text-primary);
+    font-weight: 600;
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+.journal-content {
+    color: var(--text-secondary);
+    line-height: 1.6;
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+.mood-badge {
+    opacity: 0;
+    transform: scale(0.8);
+}
+
+.feature-card {
+    opacity: 0;
+    transform: translateY(30px);
+}
+
+/* Mood Badge Enhanced Colors */
+.mood-happy {
+    background: linear-gradient(135deg, var(--success-color), #10b981);
+}
+
+.mood-sad {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+}
+
+.mood-neutral {
+    background: linear-gradient(135deg, var(--text-secondary), var(--text-muted));
+}
+
+.mood-excited {
+    background: linear-gradient(135deg, var(--warning-color), #f59e0b);
+}
+
+.mood-angry {
+    background: linear-gradient(135deg, var(--accent-color), var(--danger-color));
+}
+
+/* Enhanced Navbar */
+.navbar-glass {
+    opacity: 0;
+    transform: translateY(-20px);
+}
+
+.brand-text {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Enhanced Cards */
+.journal-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.journal-card:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: var(--card-shadow-hover);
+}
+
+/* Button Enhancements */
+.btn-primary {
+    background: var(--gradient-primary);
+    border: none;
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+}
+
+/* Search Box Enhancement */
+.search-card {
+    background: var(--bg-secondary);
+    border: 1px solid var(--card-border);
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+.form-control {
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    border-color: var(--card-border);
+}
+
+.form-control:focus {
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.1);
+}
+
+/* Enhanced Footer */
+.footer-glass {
+    background: var(--navbar-bg);
+    border-top: 1px solid var(--card-border);
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+.social-link {
+    color: var(--text-muted);
+    transition: all 0.3s ease;
+}
+
+.social-link:hover {
+    color: var(--text-accent);
+    transform: translateY(-2px) scale(1.1);
+}
